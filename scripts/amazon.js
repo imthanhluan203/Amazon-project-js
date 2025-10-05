@@ -24,7 +24,7 @@ products.forEach((value) => {
           </div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class="js-quantity-selector-${value.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -57,12 +57,13 @@ document.querySelectorAll('.add-to-cart-button').forEach((value) => {
     let cartQuantityDiv = document.querySelector('.cart-quantity');
     let numberQuan = Number(cartQuantityDiv.textContent);
     let productId = value.dataset.productId;
+    let value_of_pickedProduct = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
     let new_product;
     carts.forEach((value) => {
       if (value.productId === productId) {
-        value.quantity += 1;
+        value.quantity += value_of_pickedProduct;
         new_product = value;
-        cartQuantityDiv.innerHTML = numberQuan + 1;
+        cartQuantityDiv.innerHTML = numberQuan + value_of_pickedProduct;
       };
     });
     if (!new_product) {
@@ -70,7 +71,7 @@ document.querySelectorAll('.add-to-cart-button').forEach((value) => {
         'productId': productId,
         'quantity': 1
       });
-      cartQuantityDiv.innerHTML = numberQuan + 1;
+      cartQuantityDiv.innerHTML = numberQuan + value_of_pickedProduct;
     }
   });
 })
