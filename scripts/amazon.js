@@ -1,6 +1,6 @@
 let product_data = '';
-products.forEach((value)=>{
-    product_data += `
+products.forEach((value) => {
+  product_data += `
         <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -20,7 +20,7 @@ products.forEach((value)=>{
           </div>
 
           <div class="product-price">
-            ${value.priceCents/100}
+            ${value.priceCents / 100}
           </div>
 
           <div class="product-quantity-container">
@@ -45,10 +45,32 @@ products.forEach((value)=>{
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary" data-product-id = ${value.id}>
             Add to Cart
           </button>
         </div>
     `;
-    document.querySelector('.products-grid').innerHTML = product_data
+});
+document.querySelector('.products-grid').innerHTML = product_data;
+document.querySelectorAll('.add-to-cart-button').forEach((value) => {
+  value.addEventListener('click', () => {
+    let cartQuantityDiv = document.querySelector('.cart-quantity');
+    let numberQuan = Number(cartQuantityDiv.textContent);
+    let productId = value.dataset.productId;
+    let new_product;
+    carts.forEach((value) => {
+      if (value.productId === productId) {
+        value.quantity += 1;
+        new_product = value;
+        cartQuantityDiv.innerHTML = numberQuan + 1;
+      };
+    });
+    if (!new_product) {
+      carts.push({
+        'productId': productId,
+        'quantity': 1
+      });
+      cartQuantityDiv.innerHTML = numberQuan + 1;
+    }
+  });
 })
