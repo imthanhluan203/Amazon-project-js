@@ -20,7 +20,7 @@ products.forEach((value) => {
           </div>
 
           <div class="product-price">
-            ${value.priceCents / 100}
+            ${(value.priceCents / 100).toFixed(2)}
           </div>
 
           <div class="product-quantity-container">
@@ -40,7 +40,7 @@ products.forEach((value) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart added-id-${value.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
@@ -53,6 +53,7 @@ products.forEach((value) => {
 });
 document.querySelector('.products-grid').innerHTML = product_data;
 document.querySelectorAll('.add-to-cart-button').forEach((value) => {
+  let timeoutId;
   value.addEventListener('click', () => {
     let cartQuantityDiv = document.querySelector('.cart-quantity');
     let numberQuan = Number(cartQuantityDiv.textContent);
@@ -73,5 +74,10 @@ document.querySelectorAll('.add-to-cart-button').forEach((value) => {
       });
       cartQuantityDiv.innerHTML = numberQuan + value_of_pickedProduct;
     }
+    clearTimeout(timeoutId)
+    document.querySelector(`.added-id-${productId}`).classList.add('added-to-cart-my-style');
+    timeoutId = setTimeout(() => {
+      document.querySelector(`.added-id-${productId}`).classList.remove('added-to-cart-my-style');
+    }, 2000);
   });
 })
