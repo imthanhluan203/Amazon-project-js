@@ -1,4 +1,7 @@
+import { products } from "../data/products.js";
+import { carts,add_to_cart} from "../data/cart.js";
 let product_data = '';
+document.querySelector('.cart-quantity').innerHTML = Number(localStorage.getItem('n_product'));
 products.forEach((value) => {
   product_data += `
         <div class="product-container">
@@ -55,25 +58,7 @@ document.querySelector('.products-grid').innerHTML = product_data;
 document.querySelectorAll('.add-to-cart-button').forEach((value) => {
   let timeoutId;
   value.addEventListener('click', () => {
-    let cartQuantityDiv = document.querySelector('.cart-quantity');
-    let numberQuan = Number(cartQuantityDiv.textContent);
-    let productId = value.dataset.productId;
-    let value_of_pickedProduct = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
-    let new_product;
-    carts.forEach((value) => {
-      if (value.productId === productId) {
-        value.quantity += value_of_pickedProduct;
-        new_product = value;
-        cartQuantityDiv.innerHTML = numberQuan + value_of_pickedProduct;
-      };
-    });
-    if (!new_product) {
-      carts.push({
-        'productId': productId,
-        'quantity': 1
-      });
-      cartQuantityDiv.innerHTML = numberQuan + value_of_pickedProduct;
-    }
+    add_to_cart(value.dataset.productId)
     clearTimeout(timeoutId)
     document.querySelector(`.added-id-${productId}`).classList.add('added-to-cart-my-style');
     timeoutId = setTimeout(() => {
