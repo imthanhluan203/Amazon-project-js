@@ -209,3 +209,17 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+.product-quantity{
+  display: flex;
+  gap:3px
+}
+.quantity-input {
+    width: 20px; /* chỉnh lại width cho hợp lý */
+}
+.hide{
+  display: none;
+}
+/* .save-update{
+  cursor: pointer;
+  color: rgb(1, 124, 182);
+} */

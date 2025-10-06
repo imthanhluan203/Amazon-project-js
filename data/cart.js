@@ -6,18 +6,21 @@ if(!num_product){
 if(!carts){
     carts = [];
 }
+export function calculateCartQuantity(){
+  let total = 0;
+  carts.forEach(x=>{
+    total += x.quantity;
+  })
+  return total;
+}
 export function add_to_cart(productId){
-    let cartQuantityDiv = document.querySelector('.cart-quantity');
-    let numberQuan = Number(cartQuantityDiv.textContent);
-    // let productId = value.dataset.productId;
-    let value_of_pickedProduct = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
     let new_product;
+    let value_of_pickedProduct = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
+
     carts.forEach((value) => {
       if (value.productId === productId) {
-        value.quantity += value_of_pickedProduct;
         new_product = value;
-        num_product = numberQuan + value_of_pickedProduct;
-        cartQuantityDiv.innerHTML = num_product;
+        value.quantity += value_of_pickedProduct
       };
     });
     if (!new_product) {
@@ -25,9 +28,6 @@ export function add_to_cart(productId){
         'productId': productId,
         'quantity': value_of_pickedProduct
       });
-      num_product = numberQuan + value_of_pickedProduct
-      cartQuantityDiv.innerHTML = num_product;
     }
-    localStorage.setItem('n_product',num_product);
     localStorage.setItem('cart',JSON.stringify(carts));
 }

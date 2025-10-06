@@ -1,7 +1,10 @@
+localStorage.clear();
 import { products } from "../data/products.js";
-import { carts,add_to_cart} from "../data/cart.js";
+import {add_to_cart,calculateCartQuantity} from "../data/cart.js";
 let product_data = '';
-document.querySelector('.cart-quantity').innerHTML = Number(localStorage.getItem('n_product'));
+function render_amazon(){
+  document.querySelector('.cart-quantity').innerHTML = Number(localStorage.getItem('n_product')) === 0 ? ' ': Number(localStorage.getItem('n_product'));
+}
 products.forEach((value) => {
   product_data += `
         <div class="product-container">
@@ -59,6 +62,9 @@ document.querySelectorAll('.add-to-cart-button').forEach((value) => {
   let timeoutId;
   value.addEventListener('click', () => {
     add_to_cart(value.dataset.productId)
+    let total = calculateCartQuantity();
+    localStorage.setItem('n_product',total);
+    render_amazon()
     clearTimeout(timeoutId)
     document.querySelector(`.added-id-${productId}`).classList.add('added-to-cart-my-style');
     timeoutId = setTimeout(() => {
