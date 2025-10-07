@@ -66,9 +66,9 @@ document.querySelectorAll('.add-to-cart-button').forEach((value) => {
     localStorage.setItem('n_product',total);
     render_amazon()
     clearTimeout(timeoutId)
-    document.querySelector(`.added-id-${productId}`).classList.add('added-to-cart-my-style');
+    document.querySelector(`.added-id-${value.dataset.productId}`).classList.add('added-to-cart-my-style');
     timeoutId = setTimeout(() => {
-      document.querySelector(`.added-id-${productId}`).classList.remove('added-to-cart-my-style');
+      document.querySelector(`.added-id-${value.dataset.productId}`).classList.remove('added-to-cart-my-style');
     }, 2000);
   });
 })

@@ -26,7 +26,8 @@ export function add_to_cart(productId){
     if (!new_product) {
       carts.push({
         'productId': productId,
-        'quantity': value_of_pickedProduct
+        'quantity': value_of_pickedProduct,
+        'deliveryId' : '0'
       });
     }
     localStorage.setItem('cart',JSON.stringify(carts));
