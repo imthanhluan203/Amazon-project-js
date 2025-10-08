@@ -19,14 +19,14 @@ products.forEach((value) => {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${value.rating.stars * 10}.png">
+              src="${value.get_image_url()}">
             <div class="product-rating-count link-primary">
               ${value.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            ${(value.priceCents / 100).toFixed(2)}
+            ${value.get_price()}
           </div>
 
           <div class="product-quantity-container">
@@ -45,12 +45,11 @@ products.forEach((value) => {
           </div>
 
           <div class="product-spacer"></div>
-
           <div class="added-to-cart added-id-${value.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
-
+          ${value.generate_chartLink()}
           <button class="add-to-cart-button button-primary" data-product-id = ${value.id}>
             Add to Cart
           </button>
