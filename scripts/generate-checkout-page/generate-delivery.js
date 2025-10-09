@@ -1,4 +1,4 @@
-import { carts, calculateCartQuantity, num_product } from "../../data/cart.js";
+import { carts, calculateCartQuantity, num_product,save_to_cart } from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOption } from "../../data/deliveryOption.js";
@@ -70,6 +70,7 @@ export function generate_checkout() {
       carts.forEach(cart=>{
         if(cart.productId === option.dataset.productId){
           cart.deliveryId = option.dataset.deliId;
+          save_to_cart();
           generate_checkout();
           generate_payment();
           generate_header_payment();

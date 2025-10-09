@@ -32,3 +32,6 @@ export function add_to_cart(productId){
     }
     localStorage.setItem('cart',JSON.stringify(carts));
 }
+export function save_to_cart(){
+  localStorage.setItem('cart',JSON.stringify(carts));
+}
