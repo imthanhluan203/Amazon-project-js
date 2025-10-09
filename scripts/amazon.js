@@ -1,7 +1,12 @@
 localStorage.clear();
-import { products, load_products } from "../data/products.js";
+import {products, load_products } from "../data/products.js";
 import { add_to_cart, calculateCartQuantity } from "../data/cart.js";
-load_products(generate_homepage);
+async function load_homepage() {
+  await load_products();
+  generate_homepage();
+};
+load_homepage();
+// load_products(generate_homepage);
 function generate_homepage() {
   let product_data = '';
   function render_amazon() {
