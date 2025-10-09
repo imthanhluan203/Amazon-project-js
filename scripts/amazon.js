@@ -1,12 +1,14 @@
 localStorage.clear();
-import { products } from "../data/products.js";
-import {add_to_cart,calculateCartQuantity} from "../data/cart.js";
-let product_data = '';
-function render_amazon(){
-  document.querySelector('.cart-quantity').innerHTML = Number(localStorage.getItem('n_product')) === 0 ? ' ': Number(localStorage.getItem('n_product'));
-}
-products.forEach((value) => {
-  product_data += `
+import { products, load_products } from "../data/products.js";
+import { add_to_cart, calculateCartQuantity } from "../data/cart.js";
+load_products(generate_homepage);
+function generate_homepage() {
+  let product_data = '';
+  function render_amazon() {
+    document.querySelector('.cart-quantity').innerHTML = Number(localStorage.getItem('n_product')) === 0 ? ' ' : Number(localStorage.getItem('n_product'));
+  }
+  products.forEach((value) => {
+    product_data += `
         <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -55,19 +57,20 @@ products.forEach((value) => {
           </button>
         </div>
     `;
-});
-document.querySelector('.products-grid').innerHTML = product_data;
-document.querySelectorAll('.add-to-cart-button').forEach((value) => {
-  let timeoutId;
-  value.addEventListener('click', () => {
-    add_to_cart(value.dataset.productId)
-    let total = calculateCartQuantity();
-    localStorage.setItem('n_product',total);
-    render_amazon()
-    clearTimeout(timeoutId)
-    document.querySelector(`.added-id-${value.dataset.productId}`).classList.add('added-to-cart-my-style');
-    timeoutId = setTimeout(() => {
-      document.querySelector(`.added-id-${value.dataset.productId}`).classList.remove('added-to-cart-my-style');
-    }, 2000);
   });
-})
+  document.querySelector('.products-grid').innerHTML = product_data;
+  document.querySelectorAll('.add-to-cart-button').forEach((value) => {
+    let timeoutId;
+    value.addEventListener('click', () => {
+      add_to_cart(value.dataset.productId)
+      let total = calculateCartQuantity();
+      localStorage.setItem('n_product', total);
+      render_amazon()
+      clearTimeout(timeoutId)
+      document.querySelector(`.added-id-${value.dataset.productId}`).classList.add('added-to-cart-my-style');
+      timeoutId = setTimeout(() => {
+        document.querySelector(`.added-id-${value.dataset.productId}`).classList.remove('added-to-cart-my-style');
+      }, 2000);
+    });
+  });
+}
