@@ -165,7 +165,7 @@ export function generate_checkout() {
             ${day_delivery.format('ddd,MMM DD')}
           </div>
           <div class="delivery-option-price">
-            ${shipping_fee === 0 ? 'Free' : '$' + shipping_fee} Shipping
+            ${shipping_fee === 0 ? 'Free' : '$' + shipping_fee/100} Shipping
           </div>
         </div>
       </div>

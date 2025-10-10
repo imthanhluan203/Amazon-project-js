@@ -80,7 +80,7 @@ function generate_order_content(){
                 ${productMatching.name}
               </div>
               <div class="product-delivery-date">
-                Arriving on: ${day_delivery.format('ddd MMM')}
+                Arriving on: ${day_delivery.format('MMMM DD')}
               </div>
               <div class="product-quantity">
                 Quantity: ${order.quantity}
@@ -92,8 +92,8 @@ function generate_order_content(){
             </div>
 
             <div class="product-actions">
-              <a href="tracking.html">
-                <button class="track-package-button button-secondary">
+              <a>
+                <button class="track-package-button button-secondary js-button-tracking" data-product-id=${productMatching.id}>
                   Track package
                 </button>
               </a>
@@ -107,5 +107,10 @@ async function generate_page_order() {
     await load_products();
     generate_order_header();
     generate_order_content();
+    document.querySelectorAll('.js-button-tracking').forEach(button_track =>{
+      button_track.addEventListener('click',()=>{
+        window.location.href = `tracking.html?productId=${button_track.dataset.productId}`;
+    })
+})
 }
 generate_page_order();
